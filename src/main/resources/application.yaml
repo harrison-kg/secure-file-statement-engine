@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: securestatementapi
+
+  datasource:
+    url: jdbc:sqlserver://sqlserver:1433;databaseName=statements_db;encrypt=false
+    username: sa
+    password: s3cur3St4t3m3nt
+    connection-timeout: 30000
+    initialization-fail-timeout: 60000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8081/realms/statement-realm
+
+minio:
+  url: http://minio:9000
+  access-key: admin
+  secret-key: StrongPassword123!
+  bucket: statements
+
+app:
+  signed-url-expiry-minutes: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

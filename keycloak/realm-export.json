@@ -1,0 +1,79 @@
+{
+  "realm": "statement-realm",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+
+  "roles": {
+    "realm": [
+      {
+        "name": "ROLE_USER",
+        "description": "Standard user access"
+      },
+      {
+        "name": "ROLE_ADMIN",
+        "description": "Admin access"
+      }
+    ]
+  },
+
+  "clients": [
+    {
+      "clientId": "statement-service",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "*"
+      ],
+      "webOrigins": [
+        "*"
+      ]
+    }
+  ],
+
+  "users": [
+
+    {
+      "username": "userid1",
+      "enabled": true,
+
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "emailVerified": true,
+
+      "requiredActions": [],
+
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test123",
+          "temporary": false
+        }
+      ],
+
+      "realmRoles": ["ROLE_USER"]
+    }
+  ,
+    {
+      "username": "admin",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ROLE_ADMIN"
+      ]
+    }
+  ]
+}
